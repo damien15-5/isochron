@@ -8,11 +8,11 @@
 
 **Built with:** C, POSIX, Python 3 standard library, HTML/CSS/JavaScript; QNX 8.0, qcc/SDP 8.0 and QEMU x86_64 targeted but not yet verified.
 
-**Repository:** https://github.com/damien15-5/isochron (placeholder until published)
+**Repository:** https://github.com/damien15-5/isochron (public)
 
 **YouTube:** [insert public under-three-minute video URL after recording and uploading]
 
-**Codelab:** https://github.com/damien15-5/isochron/blob/main/docs/codelab.md (after publication)
+**Codelab:** https://github.com/damien15-5/isochron/blob/main/docs/codelab.md (public)
 
 **Team:** Damien (Ezeani Chukwuebuka Damien), xavorian01@gmail.com
 

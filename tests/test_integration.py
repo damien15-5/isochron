@@ -13,7 +13,7 @@ class Integration(unittest.TestCase):
     def test_nominal(self):
         events=self.run_agent(); self.assertEqual(len(events),24)
         self.assertEqual(len({e['task'] for e in events}),3)
-        self.assertTrue(all(e['source']=='host-shim' and e['ipc_ms'] is None for e in events))
+        self.assertTrue(all(e['source']=='host-shim' and e['ipc_ms'] is None and e['pulse_ms'] is None for e in events))
         self.assertTrue(all(abs(e['slack_ms']-(e['deadline_ms']-e['exec_ms']-e['jitter_ms']))<.02 for e in events))
     def test_overload_and_scenario(self):
         events=self.run_agent('--scenario','1','--overload')
@@ -22,5 +22,8 @@ class Integration(unittest.TestCase):
     def test_ingest_rejects_bad_data(self):
         with server.lock: server.state['events'].clear()
         server.ingest('{bad'); server.ingest(json.dumps({'task':'x'}))
+        self.assertEqual(len(server.state['events']),0)
+        event=self.run_agent()[0]; event['pulse_ms']=-1
+        server.ingest(json.dumps(event))
         self.assertEqual(len(server.state['events']),0)
 if __name__=='__main__': unittest.main()

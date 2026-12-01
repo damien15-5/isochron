@@ -10,7 +10,7 @@
 
 **Repository:** https://github.com/damien15-5/isochron (public)
 
-**YouTube:** [insert public under-three-minute video URL after recording and uploading]
+**YouTube:** [insert public under-three-minute video URL after uploading the recorded host demo]
 
 **Codelab:** https://github.com/damien15-5/isochron/blob/main/docs/codelab.md (public)
 
@@ -35,7 +35,7 @@ A running host demo with real load injection, a responsive console, Linux integr
 Execution time, wake-up delay and IPC latency answer different questions. A chart is only trustworthy when its source, units and measurement limits are explicit.
 
 ## What's next
-Verify the QNX 8.0 build and QEMU run, measure pulse latency, bound message sends with TimerTimeout, decouple real-time work from output, and add trace correlation and adaptive-partition visibility.
+Verify the QNX 8.0 build, pulse and timeout behavior, and QEMU run, decouple real-time work from output, and add trace correlation and adaptive-partition visibility.
 
 ## Evidence of QNX use
 `target/agent.c` has `__QNX__` branches for `resmgr_attach`, `MsgSend`, `MsgReceive`, `MsgReply`, `MsgSendPulse`, channel setup and FIFO priority requests; `target/Makefile` has a qcc target. `scripts/qemu-run.md` describes the intended guest and toolchain. These are source-level evidence only until qcc and QEMU are actually run. `host/` is a Linux host tool intended to analyze the agent's QNX 8.0 telemetry.

@@ -17,7 +17,8 @@ def ingest(line):
         for k in ('period_ms','deadline_ms','exec_ms','slack_ms','jitter_ms','priority','misses','seq','monotonic_ms'):
             if isinstance(e[k], bool) or not isinstance(e[k], (int,float)) or not (-1e15 < e[k] < 1e15): return
         if not isinstance(e['task'], str) or len(e['task']) > 100: return
-        if e.get('ipc_ms') is not None and (not isinstance(e['ipc_ms'], (int,float)) or not 0 <= e['ipc_ms'] < 1e9): return
+        for k in ('ipc_ms', 'pulse_ms'):
+            if e.get(k) is not None and (isinstance(e[k], bool) or not isinstance(e[k], (int,float)) or not 0 <= e[k] < 1e9): return
         with lock:
             state['events'].append(e); state['last'] = time.time()
     except (ValueError, TypeError): pass
